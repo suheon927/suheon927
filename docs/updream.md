@@ -8,7 +8,7 @@ The service has four surfaces: a **member app** on iOS and Android, an **admin w
 
 | Surface | Platform | Used for | Stack |
 | --- | --- | --- | --- |
-| Member app | iOS · Android | Everyday community activity, reflection, Bible reading | TypeScript · React Native · Expo |
+| Member app | iOS · Android | Everyday community activity, reflection, Bible reading | SwiftUI on iOS from v2.0 · React Native / Expo on Android |
 | Admin web | Browser | Desk work: approvals, member records, account merges | TypeScript · React |
 | Admin app | iPhone · iPad | On-site work such as Sunday attendance | Swift · SwiftUI |
 | Shared API | AWS ECS Fargate | Sessions, permissions, business rules for every client | TypeScript · Supabase PostgreSQL · S3 |
@@ -39,7 +39,7 @@ The demo uses shared sample data. Other visitors may change it, and changes may 
 ## Member app
 
 The member app connects everyday community activity with personal reflection and Bible reading.
-It ships from one Expo codebase to the [App Store](https://apps.apple.com/jp/app/id6797694035) and [Google Play](https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth&hl=ja&gl=JP).
+I released the first member app for iOS and Android from one React Native / Expo codebase. In November 2026, I released version 2.0 of the [iOS member app](https://apps.apple.com/jp/app/id6797694035) in SwiftUI. The [Android member app](https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth&hl=ja&gl=JP) continues to use React Native and Expo.
 These screens show monthly personal records and navigation into the licensed Bible text.
 
 <table>
@@ -73,7 +73,7 @@ The Bible viewer also began with a Claude-produced handoff that was integrated w
 application's routes and authenticated content delivery.
 
 ImageGen produced the garden and mission-letter artwork. Labels, buttons, completion marks,
-and member content remain native React Native elements layered around the artwork. The
+and member content in that September release used React Native components around the artwork. The
 illustrations are bundled assets; the app does not generate them during a member's session.
 The screenshots above predate that general-member visual update and show the youth-member workflow.
 
@@ -167,8 +167,8 @@ Release record: `docs/guides/RELEASE_1_2_1_LATEST_2026_09_07.md`.
 
 | Layer | Technologies | Responsibility |
 | --- | --- | --- |
-| Member app | TypeScript, React Native, Expo, Expo Router | Member-facing navigation, workflows, sessions, and screen data |
-| iOS integrations | Swift, Expo native modules | Kakao sign-in, home widgets, and other platform integrations |
+| Member app | iOS v2.0 onward: SwiftUI · Android and original iOS release: TypeScript, React Native, Expo, Expo Router | Member-facing navigation, workflows, sessions, and screen data |
+| Original iOS member app integrations | Swift, Expo native modules | Kakao sign-in, home widgets, and other platform integrations |
 | Administrator app | Swift, SwiftUI, URLSession, Keychain | Native iPhone/iPad operations, isolated administrator sessions, API requests |
 | Web & API | TypeScript, React, Node.js, vinext/Vite | Web administration and Next.js App Router-compatible route handlers |
 | Data | SQL, Supabase PostgreSQL | Domain records, constraints, migrations, and transactions |
@@ -180,7 +180,7 @@ Release record: `docs/guides/RELEASE_1_2_1_LATEST_2026_09_07.md`.
 
 ```mermaid
 flowchart TD
-    Member["Member app: TypeScript / React Native / Expo"]
+    Member["Member app: SwiftUI on iOS, React Native / Expo on Android"]
     Admin["Admin app: Swift / SwiftUI"]
     Web["Admin web: TypeScript / React"]
     API["Shared HTTP API: sessions, permissions, business rules"]
@@ -200,7 +200,7 @@ The diagram shows the domain request path. The member app also receives change s
 
 ## Project layout
 
-Selected paths from the application repository:
+Selected paths from the September source review. The SwiftUI member app for iOS v2.0 lives in `apps/youth-ios/`.
 
 ```text
 UP-Dream/

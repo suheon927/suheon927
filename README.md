@@ -1,6 +1,6 @@
 # Yi Suheon · 이수헌 · イスウホン
 
-モバイルアプリと共通APIを企画・開発し、公開後の運用まで担当しているイスウホン（이수헌）です。教会の青年部向けサービス「UP-Dream」では、会員アプリ・管理者Web・管理者アプリ・共通TypeScript APIを開発しました。SwiftUIで開発したコーヒー記録アプリ「Naerim」もApp Storeで公開しています。東国大学校WISEキャンパスでコンピュータ工学を学んでおり、2027年2月卒業予定です。日本語はJLPT N1を取得しています。
+モバイルアプリと共通APIを企画・開発し、公開後の運用まで担当しているイスウホン（이수헌）です。教会の青年部向けサービス「UP-Dream」では、会員アプリ・管理者Web・管理者アプリ・共通TypeScript APIを開発しました。会員アプリの初期版はiOS・AndroidともにReact NativeとExpoで開発し、2026年11月の2.0リリースで会員向けiOS版をSwiftUIに移行しました。SwiftUIで開発したコーヒー記録アプリ「Naerim」もApp Storeで公開しています。東国大学校WISEキャンパスでコンピュータ工学を学んでおり、2027年2月卒業予定です。日本語はJLPT N1を取得しています。
 
 [日本語ポートフォリオ](https://yisuheon.dev/ja/) · [한국어](https://yisuheon.dev/ko/) · [English](https://yisuheon.dev/en/)
 
@@ -9,6 +9,7 @@
 | **Naerim** · 失敗時に下書きを保持するレシピの数値検証 | [Swiftのコードとテスト](https://github.com/suheon927/naerim-recipe-validation) · [CIの結果](https://github.com/suheon927/naerim-recipe-validation/actions/runs/35164490286) |
 | **UP-Dream** · 会員の出席履歴を保つアカウント統合と同時編集の扱い | [アカウント統合の事例（日本語）](https://yisuheon.dev/ja/projects/updream/#ai-case) · [TypeScriptの同時編集サンプルとテスト](examples/attendance-versioning/) |
 | **Stack Snapshot** · チーム開発で担当したQR生成・写真ダウンロード | [Javaの担当コミット](https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4) |
+| **慶州ハッカソン** · チームはWeb側にDjangoを使用。担当ブランチで予約の受付と確認メールの送信をFlaskで実装 | [チームのリポジトリ](https://github.com/Dongguk-Developer/2024hackathon_null) |
 
 ## English
 
@@ -33,7 +34,7 @@ UP-Dream replaced a split setup — room bookings on a shared Naver calendar, co
 
 | Surface | Platform | Who uses it, and when | Stack | Explore |
 | --- | --- | --- | --- | --- |
-| **Member app** | iOS · Android | Every member, through the week | TypeScript · React Native · Expo | [Overview](docs/updream.md#member-app) · [App Store](https://apps.apple.com/jp/app/id6797694035) · [Google Play](https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth&hl=ja&gl=JP) |
+| **Member app** | iOS · Android | Every member, through the week | iOS: SwiftUI since v2.0 (November 2026) · Android: React Native / Expo | [Overview](docs/updream.md#member-app) · [App Store](https://apps.apple.com/jp/app/id6797694035) · [Google Play](https://play.google.com/store/apps/details?id=kr.or.gimhaejeil.youth&hl=ja&gl=JP) |
 | **Admin web** | Browser | Staff at a desk: approvals, member records, account merges | TypeScript · React | [Overview](docs/updream.md#admin-web) |
 | **Admin app** | iPhone · iPad | Leaders on site, e.g. Sunday attendance | Swift · SwiftUI | [Overview](docs/updream.md#administrator-app) · [App Store](https://apps.apple.com/jp/app/id6810673532) |
 | **Shared API** | AWS ECS Fargate | Behind all three clients | TypeScript · Supabase PostgreSQL · S3 | [Architecture](docs/updream.md#system-structure) |
@@ -84,7 +85,7 @@ The demo uses shared sample data that other visitors may change. Please do not e
 
 ```mermaid
 flowchart LR
-    Member["UP-Dream member app: React Native (iOS · Android)"] --> API["Shared TypeScript API"]
+    Member["UP-Dream member app: SwiftUI on iOS, React Native on Android"] --> API["Shared TypeScript API"]
     Web["UP-Dream admin web: React"] --> API
     Admin["UP-Dream admin app: SwiftUI (iPhone · iPad)"] --> API
     API --> PG["Supabase PostgreSQL"]
@@ -99,12 +100,12 @@ flowchart LR
 
 | Language / area | Technologies | Where I used them |
 | --- | --- | --- |
-| **Swift** | SwiftUI, Observation, SwiftData, WidgetKit, App Intents | Naerim; UP-Dream admin app; Expo native modules in the member app |
-| **TypeScript** | React Native, Expo, Expo Router | UP-Dream member app on iOS and Android |
+| **Swift** | SwiftUI, Observation, SwiftData, WidgetKit, App Intents | Naerim, UP-Dream admin app, and UP-Dream iOS member app from v2.0 |
+| **TypeScript** | React Native, Expo, Expo Router | UP-Dream Android member app and the original iOS release |
 | **TypeScript / SQL** | React, Node.js, vinext/Vite, Supabase PostgreSQL | UP-Dream admin web and shared API |
 | **Infrastructure & verification** | AWS ECS Fargate, S3, GitHub Actions, Jest, XCTest | UP-Dream deployment and CI; native regression tests |
 | **Java** | Spring Boot, JPA, MySQL | Stack Snapshot team backend |
-| **Python** | Django | Gyeongju hackathon team backend |
+| **Python** | Django · Flask · SQLite | Gyeongju hackathon: Django for the team web app, Flask and SQLite for reservations on my branch |
 
 **Earlier learning projects:** [Java / Android](https://github.com/suheon927/AndroidStudioProjects), [C](https://github.com/suheon927/MiniGames), and [Python / perceptrons](https://github.com/suheon927/PerceptronPractice).
 
@@ -118,7 +119,7 @@ Built the **QR generation and photo-download functionality** for a six-person te
 
 ### Gyeongju Regional Problem-Solving Hackathon · 2024
 
-Backend developer in **Team Null**, which received **2nd place overall**. The tourism experience service combined reservations with photo-layer collection and composition. I worked on the reservation backend in Python/Django.
+Backend developer in **Team Null**, which received **2nd place overall**. The tourism experience service combined reservations with photo-layer collection and composition. The team used Django for the web app. On my reservation branch, I used Flask to accept workshop bookings, saved them in SQLite, and sent confirmation emails.
 
 [Repository](https://github.com/Dongguk-Developer/2024hackathon_null) · [Award certificate](https://ibb.co/svXCRMYp)
 
