@@ -55,7 +55,7 @@ The license permits access for approved members. I obtained permission for the t
 
 ## Completed sign-ups
 
-During the December 2025–November 2026 reporting period, 41 of 61 regular attendees completed registration. The full attendance group included 56 registered members out of 114. A regular attendee attended at least 24 of the 48 services counted.
+As of December 7, 2026, 46 of 63 attendees (73.0%) who attended at least 24 Sunday youth services had completed their account profile. Among everyone who attended at least once, 62 of 115 (53.9%) had completed it. The period begins on December 1, 2025 and includes 52 services through December 6, 2026. Each eligible person is counted once. Clergy and test accounts are excluded.
 
 <a id="public-product-links"></a>
 

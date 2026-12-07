@@ -6,14 +6,16 @@
 
 ## プロジェクトと担当した実装
 
-| プロジェクト | 自分の担当と判断 | コード・技術資料 |
-| --- | --- | --- |
-| **UP-Dream** · 個人開発・運営 | 会員アプリ、管理者Web、現場の管理者アプリ、サーバーと共通APIを担当。出席履歴のある名簿にログイン方法を結び付けました。 | [サービスの構成](docs/updream.md#system-structure) · [アカウント統合の事例](https://yisuheon.dev/ja/projects/updream/#ai-case) · [出席の同時編集を再現するTypeScriptの例とテスト](examples/attendance-versioning/) |
-| **慶州地域課題解決ハッカソン** · 3人チーム、総合2位 | あまり知られていない場所で集めた写真を、工房でランプにする体験を企画。私は予約の受付・保存・確認メールを担当しました。 | [担当ブランチのFlask予約コード](https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py) · [チームのリポジトリ](https://github.com/Dongguk-Developer/2024hackathon_null) |
-| **Stack Snapshot** · 6人チーム | チームのJava・Spring Bootサーバーに、完成した4コマ写真を受け取るためのQR発行・ダウンロードAPIを追加しました。 | [QR発行・ダウンロードの担当コミット](https://github.com/mjgwon24/stack-snapshot-back/commit/88965a2bbc6e419ca10b7fc5641d73bf693046c4) |
-| **Naerim** · 個人開発 | 一杯ごとの味を比べられるように、レシピを後から編集しても抽出時の湯量と手順が残る形で保存しました。 | [記録の設計](docs/naerim.md#1-keep-historical-brews-independent-of-editable-recipes) · [アプリから切り出したSwiftの湯量計算とテスト](https://github.com/suheon927/naerim-recipe-validation) |
+| プロジェクト | 自分の担当と判断 |
+| --- | --- |
+| **UP-Dream** · 個人開発・運営 | 会員アプリ、管理者Web、現場の管理者アプリ、サーバーと共通APIを担当。出席履歴のある名簿にログイン方法を結び付けました。 |
+| **2024年 慶州地域課題解決ハッカソン** · 3人チーム、総合2位 | あまり知られていない場所で集めた写真を、工房でランプにする体験を企画。私は予約の受付・保存・確認メールを担当しました。 |
+| **Stack Snapshot** · 6人チーム | チームのJava・Spring Bootサーバーに、完成した4コマ写真を受け取るためのQR発行・ダウンロードAPIを追加しました。 |
+| **Naerim** · 個人開発 | 一杯ごとの味を比べられるように、レシピを後から編集しても抽出時の湯量と手順が残る形で保存しました。 |
 
 ### UP-Dreamで画面とサーバーを分けた理由
+
+2026年12月7日時点で、日曜礼拝に24回以上出席した青年部員63人のうち46人（73.0%）が登録を完了しました。
 
 ```mermaid
 flowchart TD
@@ -28,19 +30,15 @@ flowchart TD
 - **管理者Web**では机で名簿を見比べ、登録を承認します。**管理者アプリ**では日曜の現場で出席を入力します。公開後、担当者からの要望で参加頻度別に名簿を見られるようにしました。
 - **共通API**で、どの画面からの変更にも同じ権限のルールを適用します。例えば出席を更新すると、サーバーは担当者の権限を確認し、PostgreSQLに出席と変更履歴をまとめて保存します。
 
-[サービス全体の技術資料](docs/updream.md) · [会員向けデモ](https://yisuheon.dev/ja/projects/updream/#demo) · [管理者向けデモ](https://yisuheon.dev/ja/projects/updream-admin/#demo)
+[会員向けデモ](https://yisuheon.dev/ja/projects/updream/#demo) · [管理者向けデモ](https://yisuheon.dev/ja/projects/updream-admin/#demo)
 
-### 慶州ハッカソンでDjangoとFlaskをどう扱ったか
+### 慶州で担当した工房予約
 
-```mermaid
-flowchart TD
-    F["自分のFlask APIで予約を受け付ける"] --> D["予約番号と申込内容をSQLiteに保存"]
-    D --> E["確認メールで同じ番号を知らせる"]
-```
+「2024 경주 지역문제해결 해커톤」は、慶州の高校生と大学生が観光や商店街などの課題を選び、解決策を開発して発表する大会です。私たち3人は、観光客があまり訪れない場所で写真を集め、工房で自分のランプを作る体験を企画しました。私は工房の予約を担当しました。[東国大学校の開催案内](https://wise.dongguk.ac.kr/article/generalnotice/detail/512998)
 
-チームのDjangoフォームは日時を一つの項目で送ります。私のFlask APIは日付・時刻・人数を別々の項目としてJSONで受け取るため、フォームの入力をそのまま渡せませんでした。大会では自分のブランチで予約の受付、SQLiteへの保存、確認メールの送信までを完結させ、その流れを実演しました。メールには保存した予約と同じ番号を載せました。
+チームのWebはDjangoでした。私が作ったFlask APIは、予約を1件送れば、画面がなくても保存とメール送信を確認できました。予約番号を一度だけ発行し、SQLiteに保存した予約と確認メールに同じ番号を載せました。大会ではこの流れを実演しました。
 
-[チームのDjangoフォーム](https://github.com/Dongguk-Developer/2024hackathon_null/blob/60a00eb0a868fe50f91ad55ea7c6fab49755558b/null/templates/null/reser.html#L54-L76) · [自分のFlask実装](https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py#L159-L207)
+**今、作り直すなら。** チームのフォームは日時を一つの値で送り、私のAPIは日付・時刻・人数を別々に受け取っていました。今ならフォームに人数欄を加え、日時の渡し方をそろえます。予約はDjango側で一度だけ保存し、その番号をメールにも使います。
 
 ### 開発でのAIの使い方
 
@@ -52,4 +50,4 @@ UP-Dreamの感謝日記を開くと待ち時間があったので、私は起動
 
 I study computer engineering at Dongguk University WISE and am looking for software engineering roles in Japan. I built and operate UP-Dream for a church youth group. My team work includes workshop reservations at the Gyeongju hackathon and QR-based photo delivery for an event photo booth.
 
-[Project notes in English](https://yisuheon.dev/en/) · [UP-Dream architecture](docs/updream.md#system-structure) · [Naerim design and tests](docs/naerim.md) · [Study archive](https://suheon927.notion.site/11573099573e8045bec2c186c84ba43d?pvs=4)
+[Project notes in English](https://yisuheon.dev/en/) · [UP-Dream architecture](docs/updream.md#system-structure) · [Naerim design and tests](docs/naerim.md)
