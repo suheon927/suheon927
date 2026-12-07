@@ -13,18 +13,18 @@ Our youth group used a spreadsheet for attendance, a calendar for room reservati
 | An organizer at a desk | They compare roster entries, approve registrations and link duplicate accounts. |
 | An organizer at a gathering | They open the roster and record attendance. |
 
-Changes from all three clients reach the same TypeScript API. The server checks who can make the change and saves it in PostgreSQL. I deploy the server together with its runtime as a container on ECS Fargate.
+Changes from all three clients reach the same TypeScript API. The server checks who can make the change and saves it in PostgreSQL. ECS Fargate runs the server and its runtime as a container, so I do not need to administer a virtual machine.
 
 <a id="from-screen-behavior-to-implementation"></a>
 <a id="3-member-app-recover-sessions-and-refresh-screen-data-safely"></a>
 
 ## Member app
 
-I initially used React Native and Expo to share screens and logic across iOS and Android. The iOS member app moved to SwiftUI in version 2.0 in November 2026. Android continues to use React Native.
+I was building for both mobile platforms on my own. React Native let me share the booking screens and request logic, and Expo kept both build configurations in one project. Android still uses that setup. The iOS member app moved to Swift and SwiftUI in version 2.0 in November 2026. Its roster uses SwiftUI’s text scaling so that names grow with the user’s iPhone text size setting.
 
 ## Admin web
 
-A person could already have months of attendance before registering. The React website lets organizers compare the existing roster entry and the new account before linking them.
+A person could already have months of attendance before registering. React lets the organizer keep two searches and selections on screen independently. They can change one candidate while keeping the other in view to compare before linking. In the attendance editor a TypeScript type limits status to present, absent or unmarked, so an unsupported value can be caught during development.
 
 ### AI case: account merge
 
@@ -35,11 +35,11 @@ An early AI-assisted implementation matched two logins for the same member but f
 
 ## Administrator app
 
-An organizer can mark attendance on an iPhone or iPad during a gathering. An unmarked entry remains distinct from an explicit absence.
+On a phone an organizer opens one person’s attendance history separately. A wide iPad can show it beside the roster. SwiftUI reports the available width, so the Swift editor can keep the same attendance logic and change how it presents the history. An unmarked entry remains distinct from an explicit absence.
 
 ### 2. Shared API: save attendance with conflict detection
 
-Two organizers may open the same entry. On save, the server compares the version each organizer opened with the current version. If another edit has already been saved, the second organizer can review the latest entry before retrying. Each accepted change and its history are saved together. [Runnable TypeScript example with fictional data](../examples/attendance-versioning/)
+Two organizers may open the same entry. On save, the server compares the version each organizer opened with the current version. If another edit has already been saved, the second organizer can review the latest entry before retrying. A PostgreSQL transaction saves each accepted change and its history together, so a failed write cannot leave the two out of step.
 
 <a id="how-i-used-ai--member-app"></a>
 <a id="how-i-used-ai--administrator-app"></a>
@@ -62,13 +62,3 @@ As of December 7, 2026, 46 of 63 attendees (73.0%) who attended at least 24 Sund
 ## Try the apps
 
 [Member demo](https://yisuheon.dev/en/projects/updream/#demo) · [Admin demo](https://yisuheon.dev/en/projects/updream-admin/#demo) · [Screenshots and registration figures](https://yisuheon.dev/en/projects/updream/)
-
-<a id="up-dream--member-app-admin-web-admin-app--shared-backend"></a>
-<a id="project-layout"></a>
-<a id="4-member-app-fix-a-crash-during-androids-first-layout"></a>
-<a id="verification-in-the-repository"></a>
-<a id="executed-checks--2026-09-17"></a>
-
-## Source and verification notes
-
-The earlier technical record includes the architecture diagram, screenshots, dated implementation decisions and test runs. [Detailed record at the December 3 revision](https://github.com/suheon927/suheon927/blob/c23163b7375913924a78eddbe3c1ea8f505c19d5/docs/updream.md)

@@ -1,17 +1,17 @@
 # Yi Suheon · 이수헌 · イスウホン
 
-東国大学校WISEキャンパスでコンピュータ工学を学んでいます。2027年2月卒業予定です。教会の青年部向けに出席と予約をまとめるサービスを開発し、公開後も運営担当者の声を聞いて改善しています。チーム開発では、工房の予約受付や、イベントで撮った写真をスマホに届ける部分を担当しました。日本でソフトウェアエンジニアとして働くことを目指しています。
+日本で生まれ、13年間暮らした後、韓国に移りました。東京都市大学への交換留学を含めると、日本で過ごした期間は通算約14年です。東国大学校WISEキャンパスでコンピュータ工学を学び、2027年2月に卒業予定です。教会の青年部で使う出席・予約サービスを開発・運営しながら、日本でソフトウェアエンジニアとして働くことを目指しています。
 
 [日本語のポートフォリオ](https://yisuheon.dev/ja/) · [한국어](https://yisuheon.dev/ko/) · [English](https://yisuheon.dev/en/) · [Email](mailto:suheon777@icloud.com)
 
 ## プロジェクトと担当した実装
 
-| プロジェクト | 自分の担当と判断 |
+| プロジェクト | 担当したことと、技術がその用途に合った理由 |
 | --- | --- |
-| **UP-Dream** · 個人開発・運営 | 会員アプリ、管理者Web、現場の管理者アプリ、サーバーと共通APIを担当。出席履歴のある名簿にログイン方法を結び付けました。 |
-| **2024年 慶州地域課題解決ハッカソン** · 3人チーム、総合2位 | あまり知られていない場所で集めた写真を、工房でランプにする体験を企画。私は予約の受付・保存・確認メールを担当しました。 |
-| **Stack Snapshot** · 6人チーム | チームのJava・Spring Bootサーバーに、完成した4コマ写真を受け取るためのQR発行・ダウンロードAPIを追加しました。 |
-| **Naerim** · 個人開発 | 一杯ごとの味を比べられるように、レシピを後から編集しても抽出時の湯量と手順が残る形で保存しました。 |
+| **UP-Dream** · 個人開発・運営 | 会員アプリ、管理者Web、現場の管理者アプリと共通APIを開発。出席の更新と履歴は一緒に残す必要があるため、PostgreSQLの一つのトランザクションで保存します。 |
+| **2024年 慶州地域課題解決ハッカソン** · 3人チーム、総合2位 | 工房の予約受付と確認メールを担当。実演には予約1件を保存できればよく、Pythonからファイルに直接書き込めるSQLiteなら、データベースサーバーの準備は不要でした。 |
+| **Stack Snapshot** · 6人チーム | 完成写真はチームのJavaサーバーにあるため、既存のSpring BootにQR発行とダウンロードの処理を追加。QRを読み取ると、写真を別のサーバーにコピーせずに渡せます。 |
+| **Naerim** · 個人開発 | 通信が途切れても豆やレシピを開いて一杯を記録できるよう、SwiftDataで端末に保存。保存した一杯は自分のiPadでも見たいので、普段のiCloudアカウントで同期できるCloudKitを使いました。 |
 
 ### UP-Dreamで画面とサーバーを分けた理由
 
@@ -26,9 +26,9 @@ flowchart TD
     API --> S["非公開S3 · 利用許諾を得た聖書本文"]
 ```
 
-- **会員アプリ**では部屋を予約し、お知らせを読みます。一人で両OSに届けるため、初期版はReact NativeとExpoで画面と処理を共用しました。2026年11月の会員向けiOS版2.0からはSwiftUIを使い、AndroidではReact Nativeを使っています。
-- **管理者Web**では机で名簿を見比べ、登録を承認します。**管理者アプリ**では日曜の現場で出席を入力します。公開後、担当者からの要望で参加頻度別に名簿を見られるようにしました。
-- **共通API**で、どの画面からの変更にも同じ権限のルールを適用します。例えば出席を更新すると、サーバーは担当者の権限を確認し、PostgreSQLに出席と変更履歴をまとめて保存します。
+- **会員アプリ**の初期版は一人で両OSに届けるため、React Nativeで同じ予約画面と処理を共用し、Expoでビルド設定をまとめました。Androidは現在もこの構成です。iOS版2.0からはSwiftとSwiftUIを使い、例えば名簿の文字はiPhoneの文字サイズ設定に合わせています。
+- **管理者Web**では、Reactで二つの名簿の検索語と選択を別々に管理し、片方を選び直しても、もう片方を見ながら比較できます。出席欄では未入力と欠席を区別するため、TypeScriptで選べる状態を「出席・欠席・未入力」に絞りました。
+- **管理者アプリ**では、SwiftUIが伝える幅に応じて、出席履歴をiPhoneでは別に開き、広いiPadでは名簿の横に表示します。出席を書き換えてよいかは、どの画面からでも共通APIで確認します。
 
 [会員向けデモ](https://yisuheon.dev/ja/projects/updream/#demo) · [管理者向けデモ](https://yisuheon.dev/ja/projects/updream-admin/#demo)
 
@@ -36,7 +36,7 @@ flowchart TD
 
 「2024 경주 지역문제해결 해커톤」は、慶州の高校生と大学生が観光や商店街などの課題を選び、解決策を開発して発表する大会です。私たち3人は、観光客があまり訪れない場所で写真を集め、工房で自分のランプを作る体験を企画しました。私は工房の予約を担当しました。[東国大学校の開催案内](https://wise.dongguk.ac.kr/article/generalnotice/detail/512998)
 
-チームのWebはDjangoでした。私が作ったFlask APIは、予約を1件送れば、画面がなくても保存とメール送信を確認できました。予約番号を一度だけ発行し、SQLiteに保存した予約と確認メールに同じ番号を載せました。大会ではこの流れを実演しました。
+チームはDjangoで予約フォームと保存処理を作り、私はPythonで予約受付と確認メールを実装しました。Flaskが私の担当範囲に合っていたのは、一つのURLにPythonの関数を一つ割り当てれば、日時と人数を送るだけで予約処理を試せるからです。大会では予約番号を一度発行し、SQLiteに保存した番号と同じ番号をメールで返すところまで実演しました。
 
 **今、作り直すなら。** チームのフォームは日時を一つの値で送り、私のAPIは日付・時刻・人数を別々に受け取っていました。今ならフォームに人数欄を加え、日時の渡し方をそろえます。予約はDjango側で一度だけ保存し、その番号をメールにも使います。
 
@@ -48,6 +48,6 @@ UP-Dreamの感謝日記を開くと待ち時間があったので、私は起動
 
 ## In English
 
-I study computer engineering at Dongguk University WISE and am looking for software engineering roles in Japan. I built and operate UP-Dream for a church youth group. My team work includes workshop reservations at the Gyeongju hackathon and QR-based photo delivery for an event photo booth.
+I grew up in Japan and later returned on exchange at Tokyo City University, spending about 14 years in Japan in all. I study computer engineering at Dongguk University WISE and am looking for software engineering roles in Japan. I built and operate UP-Dream for a church youth group. My team work includes workshop reservations at the Gyeongju hackathon and QR-based photo delivery for an event photo booth.
 
 [Project notes in English](https://yisuheon.dev/en/) · [UP-Dream architecture](docs/updream.md#system-structure) · [Naerim design and tests](docs/naerim.md)

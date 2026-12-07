@@ -1,6 +1,6 @@
 # Naerim coffee journal
 
-I wanted to remember how I arrived at a cup of coffee I liked. With Naerim I can bring up yesterday’s beans and recipe, change one condition and compare the results. I chose Swift and SwiftUI because I wanted to build specifically for iOS.
+I wanted to remember how I arrived at a cup of coffee I liked. With Naerim I can bring up yesterday’s beans and recipe, change one condition and compare the results. I wanted a brewing guide for iPhone and iPad. Swift holds the current brewing stage, and SwiftUI reads that state so the instructions change when the brewer moves to the next step.
 
 <a id="from-screen-behavior-to-implementation"></a>
 <a id="product-context-recording-the-conditions-behind-a-cup"></a>
@@ -27,7 +27,7 @@ flowchart TD
     B --> T["Keep the running timer on this device"]
 ```
 
-SwiftData stores beans, equipment, recipes and saved brews on the device. CloudKit syncs them through the user’s private iCloud account. The current timer and unsaved notes belong to the device making the coffee. A local recovery file lets that session resume when the app reopens.
+To record a cup offline, SwiftData stores the beans, equipment, recipes and saved brews on the device. CloudKit syncs them across the user’s devices through their existing private iCloud account, so they need no Naerim sign-up. The current timer and unsaved notes belong to the device making the coffee. A local recovery file lets that session resume when the app reopens.
 
 <a id="how-i-used-ai"></a>
 
@@ -39,13 +39,4 @@ During development, a locale that writes decimals with a comma exposed a saving 
 
 ## A public Swift example
 
-When the total water changes, the editor scales the individual pours. One test uses three equal pours and a target of 1 g. At 0.1 g precision the result is 0.3, 0.3 and 0.4 g, adding up to exactly 1 g. If a calculation fails, the original draft stays available for correction. [Extracted Swift package and tests](https://github.com/suheon927/naerim-recipe-validation)
-
-<a id="naerim--native-coffee-journal"></a>
-<a id="project-structure"></a>
-<a id="verification-coverage"></a>
-<a id="recorded-execution-inspected--2026-09-17"></a>
-
-## Source and verification notes
-
-The earlier technical record includes the app layout, recovery decisions and dated test runs. [Detailed record at the December 3 revision](https://github.com/suheon927/suheon927/blob/c23163b7375913924a78eddbe3c1ea8f505c19d5/docs/naerim.md)
+When the total water changes, the editor scales the individual pours. One test uses three equal pours and a target of 1 g. At 0.1 g precision the result is 0.3, 0.3 and 0.4 g, adding up to exactly 1 g. If a calculation fails, the original draft stays available for correction.
