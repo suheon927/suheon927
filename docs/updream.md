@@ -20,11 +20,11 @@ Changes from all three clients reach the same TypeScript API. The server checks 
 
 ## Member app
 
-I was building for both mobile platforms on my own. React Native let me share the booking screens and request logic, and Expo kept both build configurations in one project. Android still uses that setup. The iOS member app moved to Swift and SwiftUI in version 2.0 in November 2026. Its roster uses SwiftUI’s text scaling so that names grow with the user’s iPhone text size setting.
+I chose React Native because I could share the booking screens and logic between iPhone and Android. Working on my own, I only had to implement the booking feature once for both platforms. Expo let me manage both build configurations in one project.
 
 ## Admin web
 
-A person could already have months of attendance before registering. React lets the organizer keep two searches and selections on screen independently. They can change one candidate while keeping the other in view to compare before linking. In the attendance editor a TypeScript type limits status to present, absent or unmarked, so an unsupported value can be caught during development.
+When one person had two accounts, I linked both sign-in methods to their existing roster entry, keeping the attendance they had accumulated before signing up. When someone used two sign-in methods, an organizer needed to compare the accounts before linking them. Keeping each selection in its own React state lets the organizer change one candidate while the other stays in view. In the attendance editor a TypeScript type limits status to present, absent or unmarked, so an unsupported value can be caught during development.
 
 ### AI case: account merge
 
@@ -46,8 +46,8 @@ Two organizers may open the same entry. On save, the server compares the version
 
 ## How I used AI during development
 
-- **A slow-loading journal.** I proposed fetching the journal during startup. Codex implemented the change so a screen opened mid-fetch could wait for the same request. A test delayed the response and checked that one fetch displayed the journal. Refreshing explicitly made a second request.
-- **Sensitive fields.** I used Codex to write tests for the server’s encryption routine. With synthetic text we checked two outcomes. The original text could be recovered, and decryption failed when the ciphertext was modified.
+- **A slow-loading journal.** I proposed loading the gratitude journal at startup to reduce the wait when opening it. Codex implemented reuse of the request already in progress. In a test with a delayed response, opening the journal still made just one request. Manually refreshing it made a second.
+- **Sensitive fields.** I used Codex to write tests for the code that encrypts selected personal data on the server. Using synthetic text, I checked that unmodified ciphertext decrypted to the original value and that altering part of it made decryption fail.
 
 ## Bible text permissions and 66-book delivery
 

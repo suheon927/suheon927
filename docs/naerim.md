@@ -33,7 +33,7 @@ To record a cup offline, SwiftData stores the beans, equipment, recipes and save
 
 ## A case I tested with AI
 
-During development, a locale that writes decimals with a comma exposed a saving error. A single 50.5 g pour was read back as two pours of 50 g and 5 g. I used Codex to help change the save path to use the numeric value directly and to add regression tests for multiple locales.
+Under some locale settings, a single 50.5 g pour was saved as two pours of 50 g and 5 g. I used Codex to change the save path to use the numeric input directly instead of parsing the displayed text. Tests checked that one 50.5 g pour stayed one entry in both decimal-point and decimal-comma locales.
 
 <a id="4-reject-invalid-quantities-without-losing-the-recipe-draft"></a>
 
