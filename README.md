@@ -45,9 +45,3 @@ flowchart TD
 UP-Dreamの感謝日記を開くと待ち時間があったので、私は起動中の先読みを提案しました。読み込み中に画面を開く場合を考え、Codexが進行中の取得処理を画面でも待つように実装しました。応答を意図的に遅らせたテストでは、1回の取得で日記が表示されました。
 
 個人情報の一部をサーバーで暗号化する処理では、Codexを使ってテストを作りました。テスト用の文字列で、正常に復号できる場合と、暗号文を変更すると復号に失敗する場合を確認しました。
-
-## In English
-
-I grew up in Japan and later returned on exchange at Tokyo City University, spending about 14 years in Japan in all. I study computer engineering at Dongguk University WISE and am looking for software engineering roles in Japan. I built and operate UP-Dream for a church youth group. My team work includes workshop reservations at the Gyeongju hackathon and QR-based photo delivery for an event photo booth.
-
-[Project notes in English](https://yisuheon.dev/en/) · [UP-Dream architecture](docs/updream.md#system-structure) · [Naerim design and tests](docs/naerim.md)
