@@ -20,6 +20,13 @@ If I used 240 g of water yesterday and change my recipe to 260 g today, yesterda
 
 ## What syncs between devices?
 
+```mermaid
+flowchart TD
+    B["Brew a cup"] --> S["Save the cup with its recipe snapshot"]
+    S --> C["SwiftData and private iCloud sync"]
+    B --> T["Keep the running timer on this device"]
+```
+
 SwiftData stores beans, equipment, recipes and saved brews on the device. CloudKit syncs them through the user’s private iCloud account. The current timer and unsaved notes belong to the device making the coffee. A local recovery file lets that session resume when the app reopens.
 
 <a id="how-i-used-ai"></a>

@@ -1,21 +1,12 @@
-# Screenshot provenance
+# App screenshots
 
-These images show development and review builds of my apps using synthetic demo data.
-They illustrate product workflows; the App Store links in the profile identify the released products.
+Captured on December 7, 2026 from simulator builds of the listed iOS releases. The screens use fictional records. The member app uses its store screenshot data, the admin screens use the project’s SwiftUI rendering tests, and Naerim uses its built-in UI test data.
 
-| Image | Screen and capture | Data source |
+| App and release | Device | Screen |
 | --- | --- | --- |
-| `updream-growth.png` | Member app monthly reflection screen; 2026-08-22 App Store preparation capture | Screenshot mock server with generated daily records |
-| `updream-bible.png` | Member app Bible entry and copyright notice; 2026-08-22 App Store preparation capture | Screenshot mock server; empty personal bookmark and note state; no Bible passages reproduced |
-| `updream-admin-overview.png` | Native administrator operations overview; 2026-09-10 simulator rendering | XCTest screen fixtures; all counts are synthetic |
-| `updream-admin-ipad.png` | Native administrator operations overview on iPad; 2026-09-10 simulator rendering | XCTest screen fixtures; all counts are synthetic |
-| `naerim-preparation.png` | Repeat-brew preparation; 2026-09-07 input-flow review capture | In-memory UI-test fixtures with sample beans and recipe settings |
-| `naerim-brewing.png` | Active brew timer and pouring plan; 2026-09-05 review capture | Sample coffee and recipe fixtures |
-| `naerim-history.png` | Brew history; 2026-09-05 review capture | Synthetic UI-test brew records, equipment, and ratings |
-
-The images are copied from retained project artifacts without changing their contents.
-They show the interface at the stated capture dates and may differ from later App Store builds.
+| UP-Dream member 2.2.1 (80) | iPhone | [Monthly reflection log](updream-growth.png) · [66-book bookshelf](updream-bible.png) |
+| UP-Dream Admin 2.1 (27) | iPhone | [Operations overview](updream-admin-overview.png) |
+| UP-Dream Admin 2.1 (27) | iPad | [Attendance entry by date and group](updream-admin-ipad.png) |
+| Naerim 1.1 (6) | iPhone | [Prepare a cup](naerim-preparation.png) · [First pour](naerim-brewing.png) · [Brew history](naerim-history.png) |
 
 [UP-Dream walkthrough](../../docs/updream.md#member-app) · [Naerim walkthrough](../../docs/naerim.md#app-walkthrough)
-
-[Back to profile](../../README.md)
