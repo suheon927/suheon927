@@ -30,15 +30,17 @@ flowchart TD
 
 [サービス全体の技術資料](docs/updream.md) · [会員向けデモ](https://yisuheon.dev/ja/projects/updream/#demo) · [管理者向けデモ](https://yisuheon.dev/ja/projects/updream-admin/#demo)
 
-### 慶州で予約番号を使った理由
+### 慶州ハッカソンでDjangoとFlaskをどう扱ったか
 
 ```mermaid
 flowchart TD
-    F["工房の予約を受け付ける"] --> D["予約番号と申込内容をSQLiteに保存"]
+    F["自分のFlask APIで予約を受け付ける"] --> D["予約番号と申込内容をSQLiteに保存"]
     D --> E["確認メールで同じ番号を知らせる"]
 ```
 
-同じ方が二つの時間帯を予約したら、メールアドレスだけではどちらについての問い合わせか判断できません。担当ブランチではFlaskで申込みを受け、日時・人数・予約番号をSQLiteに保存し、同じ番号を確認メールにも載せました。SQLiteは別のDBサーバーを用意せずに使えます。チームのWeb側ではDjangoを使いました。
+チームのDjangoフォームは日時を一つの項目で送ります。私のFlask APIは日付・時刻・人数を別々の項目としてJSONで受け取るため、フォームの入力をそのまま渡せませんでした。大会では自分のブランチで予約の受付、SQLiteへの保存、確認メールの送信までを完結させ、その流れを実演しました。メールには保存した予約と同じ番号を載せました。
+
+[チームのDjangoフォーム](https://github.com/Dongguk-Developer/2024hackathon_null/blob/60a00eb0a868fe50f91ad55ea7c6fab49755558b/null/templates/null/reser.html#L54-L76) · [自分のFlask実装](https://github.com/Dongguk-Developer/2024hackathon_null/blob/209992cc284fb681edbc229a760b4001a6d2970a/Frontend/app.py#L159-L207)
 
 ### 開発でのAIの使い方
 
