@@ -22,13 +22,13 @@ Changes from all three clients reach the same TypeScript API. The server checks 
 
 I chose React Native because I could share the booking screens and logic between iPhone and Android. Working on my own, I only had to implement the booking feature once for both platforms. Expo let me manage both build configurations in one project.
 
+### Loading the gratitude journal asynchronously
+
+The app starts loading the journal at startup. If the user opens it before the response arrives, the screen uses the result of the request already in progress. In a test with a delayed response, opening the journal kept the request count at one. A manual refresh brought it to two.
+
 ## Admin web
 
 When one person had two accounts, I linked both sign-in methods to their existing roster entry, keeping the attendance they had accumulated before signing up. When someone used two sign-in methods, an organizer needed to compare the accounts before linking them. Keeping each selection in its own React state lets the organizer change one candidate while the other stays in view. In the attendance editor a TypeScript type limits status to present, absent or unmarked, so an unsupported value can be caught during development.
-
-### AI case: account merge
-
-An early AI-assisted implementation matched two logins for the same member but failed to associate them with the intended attendance history. I changed the rule so both login methods point to one roster entry. The attendance stays with that entry.
 
 <a id="from-screen-behavior-to-implementation-1"></a>
 <a id="1-admin-app-keep-sessions-and-permitted-actions-consistent"></a>
@@ -40,14 +40,6 @@ On a phone an organizer opens one person’s attendance history separately. A wi
 ### 2. Shared API: save attendance with conflict detection
 
 Two organizers may open the same entry. On save, the server compares the version each organizer opened with the current version. If another edit has already been saved, the second organizer can review the latest entry before retrying. A PostgreSQL transaction saves each accepted change and its history together, so a failed write cannot leave the two out of step.
-
-<a id="how-i-used-ai--member-app"></a>
-<a id="how-i-used-ai--administrator-app"></a>
-
-## How I used AI during development
-
-- **A slow-loading journal.** I proposed loading the gratitude journal at startup to reduce the wait when opening it. Codex implemented reuse of the request already in progress. In a test with a delayed response, opening the journal still made just one request. Manually refreshing it made a second.
-- **Sensitive fields.** I used Codex to write tests for the code that encrypts selected personal data on the server. Using synthetic text, I checked that unmodified ciphertext decrypted to the original value and that altering part of it made decryption fail.
 
 ## Bible text permissions and 66-book delivery
 

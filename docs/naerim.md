@@ -29,11 +29,9 @@ flowchart TD
 
 To record a cup offline, SwiftData stores the beans, equipment, recipes and saved brews on the device. CloudKit syncs them across the user’s devices through their existing private iCloud account, so they need no Naerim sign-up. The current timer and unsaved notes belong to the device making the coffee. A local recovery file lets that session resume when the app reopens.
 
-<a id="how-i-used-ai"></a>
+## Saving a decimal pour amount
 
-## A case I tested with AI
-
-Under some locale settings, a single 50.5 g pour was saved as two pours of 50 g and 5 g. I used Codex to change the save path to use the numeric input directly instead of parsing the displayed text. Tests checked that one 50.5 g pour stayed one entry in both decimal-point and decimal-comma locales.
+Under some locale settings a single 50.5 g pour was saved as two pours of 50 g and 5 g. The app now saves the numeric input directly. Tests check that both decimal-point and decimal-comma locales preserve a single 50.5 g entry.
 
 <a id="4-reject-invalid-quantities-without-losing-the-recipe-draft"></a>
 
